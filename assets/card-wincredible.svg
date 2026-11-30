@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 192" width="100%">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+<rect x="2" y="2" width="956" height="188" rx="18" fill="#0d1117" stroke="url(#g)" stroke-width="2" stroke-opacity="0.35"/>
+<rect x="2" y="2" width="956" height="188" rx="18" fill="none" stroke="url(#g)" stroke-width="3" stroke-dasharray="240 2048"><animate attributeName="stroke-dashoffset" values="0;-2288" dur="7s" repeatCount="indefinite"/></rect>
+<circle cx="920" cy="38" r="5" fill="#22d3ee"><animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/></circle>
+<text x="30" y="56" font-family="Segoe UI,Arial,sans-serif" font-size="28" font-weight="800" fill="url(#g)">Wincredible Technologies</text>
+<text x="30" y="82" font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#94a3b8">Web Developer Intern | Mar 2026 - Jun 2026</text>
+<circle cx='36' cy='103' r='3' fill='#22d3ee'/><text x='48' y='108' font-family='Segoe UI,Arial,sans-serif' font-size='15' fill='#e2e8f0'>Built an end-to-end service booking platform for a client, working cross-functionally to deliver on time.</text><circle cx='36' cy='127' r='3' fill='#22d3ee'/><text x='48' y='132' font-family='Segoe UI,Arial,sans-serif' font-size='15' fill='#e2e8f0'>Developed and maintained responsive WordPress websites, customizing themes and plugins to client needs.</text>
+<text x="30" y="166" font-family="Consolas,Courier New,monospace" font-size="14" fill="#22d3ee">WordPress | Web Development | Client Delivery</text>
+</svg>
