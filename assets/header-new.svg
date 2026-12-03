@@ -5,12 +5,12 @@
       <stop offset="0.55" stop-color="#120d24"/>
       <stop offset="1" stop-color="#0b0f1a"/>
     </linearGradient>
-    <radialGradient id="glowL" cx="0.12" cy="0.1" r="0.55">
-      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.22"/>
+    <radialGradient id="glowC">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.26"/>
       <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowR" cx="0.9" cy="0.95" r="0.6">
-      <stop offset="0" stop-color="#a855f7" stop-opacity="0.28"/>
+    <radialGradient id="glowP">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.32"/>
       <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
@@ -19,22 +19,59 @@
       <stop offset="0.5" stop-color="#a855f7"/>
       <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="-420" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#ffffff"/>
+      <animateTransform attributeName="gradientTransform" type="translate"
+        values="0 0;1650 0;1650 0" keyTimes="0;0.55;1" dur="6s" begin="1.6s" repeatCount="indefinite"/>
+    </linearGradient>
   </defs>
 
+  <style>
+    .name { opacity: 0; animation: rise 1s 0.2s ease-out forwards; }
+    .tag  { opacity: 0; animation: rise 1s 0.9s ease-out forwards; }
+    .under { transform-box: fill-box; transform-origin: center; transform: scaleX(0);
+             animation: grow 0.9s 0.6s ease-out forwards; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes grow { to { transform: scaleX(1); } }
+  </style>
+
   <rect width="1200" height="340" fill="url(#bg)"/>
-  <rect width="1200" height="340" fill="url(#glowL)"/>
-  <rect width="1200" height="340" fill="url(#glowR)"/>
+
+  <ellipse cx="180" cy="40" rx="420" ry="260" fill="url(#glowC)">
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;260 40;0 0" dur="14s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="1040" cy="320" rx="460" ry="280" fill="url(#glowP)">
+    <animateTransform attributeName="transform" type="translate"
+      values="0 0;-280 -40;0 0" dur="16s" repeatCount="indefinite"/>
+  </ellipse>
 
   <rect x="0" y="0" width="1200" height="3" fill="url(#line)"/>
   <rect x="0" y="337" width="1200" height="3" fill="url(#line)"/>
 
-  <text x="600" y="168" text-anchor="middle"
+  <rect x="0" y="0" width="320" height="3" fill="url(#sweep)">
+    <animateTransform attributeName="transform" type="translate"
+      values="-320 0;1200 0" dur="5s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="0" y="337" width="320" height="3" fill="url(#sweep)">
+    <animateTransform attributeName="transform" type="translate"
+      values="1200 0;-320 0" dur="5s" repeatCount="indefinite"/>
+  </rect>
+
+  <text class="name" x="600" y="168" text-anchor="middle"
         font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
-        font-size="84" font-weight="800" letter-spacing="6" fill="#ffffff">ROHIT KUMAR S</text>
+        font-size="84" font-weight="800" letter-spacing="6" fill="url(#shine)">ROHIT KUMAR S</text>
 
-  <rect x="520" y="196" width="160" height="3" rx="1.5" fill="url(#line)"/>
+  <rect class="under" x="520" y="196" width="160" height="3" rx="1.5" fill="url(#line)"/>
 
-  <text x="600" y="244" text-anchor="middle"
+  <text class="tag" x="600" y="244" text-anchor="middle"
         font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
         font-size="26" font-weight="500" letter-spacing="3" fill="#c4b5fd">Java Developer  &#183;  Full-Stack Builder  &#183;  DSA</text>
 </svg>

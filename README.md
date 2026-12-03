@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header-new.svg" width="100%" alt="Rohit Kumar S"/>
+<img src="assets/header-new.svg?v=2" width="100%" alt="Rohit Kumar S"/>
 
 <a href="https://rohitkumar-chi.vercel.app/"><img src="https://img.shields.io/badge/PORTFOLIO-22d3ee?style=for-the-badge&labelColor=0d1117"/></a>
 <a href="https://www.linkedin.com/in/rohit-kumar-sundararajan"><img src="https://img.shields.io/badge/LINKEDIN-a855f7?style=for-the-badge&labelColor=0d1117"/></a>
