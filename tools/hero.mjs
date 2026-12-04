@@ -28,14 +28,14 @@ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width
 <style>:root{--tx:#e6edf3;--c1:#22d3ee;--c2:#a855f7;--c3:#f472b6}@media (prefers-color-scheme: light){:root{--tx:#1f2328;--c1:#0891b2;--c2:#7c3aed;--c3:#db2777}}.tx{fill:var(--tx)}.c2{fill:var(--c2);stroke:var(--c2)}</style>
 <defs>
 <linearGradient id="g" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" style="stop-color:var(--c1)"/><stop offset=".55" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient>
-<filter id="ro" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter>
-<filter id="hz" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path d="${pen}" stroke="#fff" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" values="1000;0;0;1000" keyTimes="0;.32;.94;1" calcMode="spline" keySplines=".45 0 .25 1;0 0 1 1;0 0 1 1" dur="${CYCLE}s" repeatCount="indefinite"/></path></mask>
+
+
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path d="${pen}" stroke="#fff" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" values="1000;0" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1" dur="3.8s" fill="freeze"/></path></mask>
 </defs>
-<g><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.86;.93;.999;1" dur="${CYCLE}s" repeatCount="indefinite"/>
+<g>
 <g mask="url(#m)">
-<path d="${all}" class="c2" stroke-width="6" stroke-linejoin="round" opacity=".28" filter="url(#hz)"/>
-<g filter="url(#ro)"><path d="${all}" class="tx"/><path d="${all}" fill="url(#g)"/></g>
+
+<g><path d="${all}" class="tx"/><path d="${all}" fill="url(#g)" stroke="url(#g)" stroke-width="1.6" stroke-linejoin="round"/></g>
 </g></g></svg>`;
 fs.writeFileSync('assets/hero.svg',svg);
 console.log(`wrote assets/hero.svg (${W}x${H}, font: ${FONT})`);

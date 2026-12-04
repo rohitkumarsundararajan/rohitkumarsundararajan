@@ -41,7 +41,7 @@ const card=(name,idx,title,sub,bullets,tags)=>{
    +`<text x="925" y="100" text-anchor="end" font-size="88" font-weight="800" class="sans c2" opacity=".07">${idx}</text>`
    +`<text x="44" y="60" font-size="30" font-weight="800" class="sans" fill="url(#g)">${esc(title)}</text>`
    +`<text x="44" y="84" font-size="14" class="mu sans">${esc(sub)}</text>`
-   +`<circle cx="960" cy="50" r="5" class="c1"/><circle cx="960" cy="50" r="5" class="sc1" stroke-width="1.5"><animate attributeName="r" values="5;16" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2s" repeatCount="indefinite"/></circle>`;
+   +`<circle cx="960" cy="50" r="5" class="c1"/>`;
   bullets.forEach((t,i)=>{const y=124+i*30;
     b+=`<g style="animation:up .7s ${(.3+i*.18).toFixed(2)}s both"><rect x="44" y="${y-9}" width="7" height="7" transform="rotate(45 47.5 ${y-5.5})" class="c1"/><text x="66" y="${y}" font-size="15" class="sans tx">${esc(t)}</text></g>`;});
   let x=44;
@@ -82,8 +82,8 @@ card('card-repodna','03','RepoDNA','Code Architecture & Quality Analyzer',
 
 
 /* ---------- shared ---------- */
-const sweep=(x1,x2,y)=>{const len=Math.round(Math.abs(x2-x1));return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="ln" stroke-width="2" stroke-linecap="round"/><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="sc1" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="60 ${len}"><animate attributeName="stroke-dashoffset" from="60" to="${-len}" dur="3.4s" repeatCount="indefinite"/></line>`};
-const dia=(x,y)=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" transform="rotate(45 ${x} ${y})" class="c1"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></rect>`;
+const sweep=(x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="ln" stroke-width="2" stroke-linecap="round"/>`;
+const dia=(x,y)=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" transform="rotate(45 ${x} ${y})" class="c1"/>`;
 
 /* ---------- SECTION BANNERS ---------- */
 [['experience','EXPERIENCE'],['projects','PROJECTS'],['arena','COMPETITIVE PROGRAMMING'],['skyline','CONTRIBUTION SKYLINE'],['wins','WINS'],['skills','SKILLS'],['arcade','ARCADE']].forEach(([k,l])=>{
@@ -112,9 +112,9 @@ const dia=(x,y)=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" transform="ro
   W.forEach(([kind,n,lab,f,s,gv,ev,sub],i)=>{const x=i*256,cx=x+116;
     defs+=`<radialGradient id="w${i}"><stop offset="0" style="stop-color:var(--${gv});stop-opacity:.4"/><stop offset="1" style="stop-color:var(--${gv});stop-opacity:0"/></radialGradient>`;
     b+=`<rect x="${x+1}" y="1" width="230" height="228" rx="18" class="cd ln" stroke-width="1.5"/>`
-     +`<circle cx="${cx}" cy="84" r="76" fill="url(#w${i})"><animate attributeName="r" values="66;82;66" dur="3.6s" repeatCount="indefinite"/></circle>`
-     +`<g><animateTransform attributeName="transform" type="translate" values="${cx} 82;${cx} 74;${cx} 82" dur="3s" begin="${(i*.4).toFixed(1)}s" repeatCount="indefinite"/><g transform="scale(1.2)">${kind==='cup'?cup(f,s):medal(f,s,n)}</g></g>`
-     +spark(cx+52,38,f,2.2,i*.5)+spark(cx-56,100,f,2.6,i*.3+.8)+spark(cx+40,118,f,3,i*.2+1.4)
+     +`<circle cx="${cx}" cy="84" r="76" fill="url(#w${i})"></circle>`
+     +`<g transform="translate(${cx} 82)"><g transform="scale(1.2)">${kind==='cup'?cup(f,s):medal(f,s,n)}</g></g>`
+     +spark(cx+52,38,f,2.2,i*.5)
      +`<text x="${cx}" y="158" text-anchor="middle" font-size="11" letter-spacing="3" class="mu">${lab}</text>`
      +`<text x="${cx}" y="182" text-anchor="middle" font-size="17" font-weight="800" class="sans tx">${esc(ev)}</text>`;
     sub.forEach((t,j)=>{b+=`<text x="${cx}" y="${202+j*16}" text-anchor="middle" font-size="12" class="sans mu">${esc(t)}</text>`;});});
@@ -152,14 +152,14 @@ await Promise.all([...new Set(PAN.flatMap(p=>p[1].map(i=>i[1]).filter(Boolean)))
   PAN.forEach(([title,items],pi)=>{
     const n=items.length,step=Math.min(98,(960-80)/(n-1)),x0=(1000-((n-1)*step+80))/2;
     b+=`<rect x="1" y="${y+1}" width="998" height="158" rx="18" class="cd ln" stroke-width="1.5"/>`
-     +`<rect x="1" y="${y+1}" width="998" height="158" rx="18" stroke="url(#g)" stroke-width="2" stroke-linecap="round" pathLength="1000" stroke-dasharray="90 910"><animate attributeName="stroke-dashoffset" from="0" to="-1000" dur="${8+pi*2}s" repeatCount="indefinite"/></rect>`
+     
      +`<rect x="28" y="${y+23}" width="4" height="16" rx="2" fill="url(#g)"/><text x="42" y="${y+36}" font-size="13" font-weight="800" letter-spacing="4" class="sans tx">${esc(title)}</text>`;
     items.forEach(([lab,slug,gl],i)=>{
       const x=x0+i*step,ty=y+54,k=['c1','c2','c3'][(i+pi)%3],ix=(x+24.4).toFixed(1),iy=ty+12;
       const ic=slug&&IC[slug]?`<g transform="scale(1.3)"><path d="${IC[slug]}" class="${k}"/></g>`:`<g transform="scale(1.3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--${k})">${GL[gl||'code']}</g>`;
       const lines=lab.length>9&&lab.includes(' ')?lab.split(' '):[lab],fs=Math.max(...lines.map(l=>l.length))>11?9.8:11;
       b+=`<g style="animation:up .6s ${(.1+pi*.12+i*.06).toFixed(2)}s both"><rect x="${x.toFixed(1)}" y="${ty}" width="80" height="86" rx="14" class="cd ln" stroke-width="1.2"/>`
-       +`<g transform="translate(${ix} ${iy})"><animateTransform attributeName="transform" type="translate" values="${ix} ${iy};${ix} ${iy-4};${ix} ${iy}" dur="${3+(i%4)*.5}s" begin="${(i*.3).toFixed(1)}s" repeatCount="indefinite"/>${ic}</g>`
+       +`<g transform="translate(${ix} ${iy})">${ic}</g>`
        +lines.map((l,j)=>`<text x="${(x+40).toFixed(1)}" y="${ty+(lines.length>1?62:68)+j*13}" text-anchor="middle" font-size="${fs}" class="sans tx">${esc(l)}</text>`).join('')+`</g>`;});
     y+=176;});
   save('skills',wrap(1000,y-16,G,b));
@@ -170,6 +170,6 @@ await Promise.all([...new Set(PAN.flatMap(p=>p[1].map(i=>i[1]).filter(Boolean)))
   const q='Building today what my future self will thank me for.';
   const b=sweep(40,190,50)+sweep(960,810,50)+dia(40,50)+dia(960,50)
    +`<text x="500" y="58" text-anchor="middle" font-size="22" font-style="italic" class="sans tx">${q}</text><text x="500" y="58" text-anchor="middle" font-size="22" font-style="italic" class="sans" fill="url(#g)">${q}</text>`
-   +[['c1',488],['c2',500],['c3',512]].map(([c,x],i)=>`<circle cx="${x}" cy="92" r="3" class="${c}"><animate attributeName="r" values="3;5;3" dur="1.6s" begin="${i*.25}s" repeatCount="indefinite"/></circle>`).join('');
+   +[['c1',488],['c2',500],['c3',512]].map(([c,x],i)=>`<circle cx="${x}" cy="92" r="3" class="${c}"></circle>`).join('');
   save('footer',wrap(1000,110,G,b));
 }
