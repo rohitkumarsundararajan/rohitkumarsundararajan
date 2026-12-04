@@ -31,7 +31,11 @@ B.Tech CSBS at KIT, CGPA 8.79. I build developer tools and full-stack systems, a
 <img src="assets/skills.svg?v=4" width="100%" alt="Skills"/>
 
 <img src="assets/div-skyline.svg?v=4" width="100%" alt="Contribution Skyline"/>
-<img src="profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D contribution graph"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile-3d-contrib/profile-night-rainbow.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="profile-3d-contrib/profile-season.svg"/>
+  <img src="profile-3d-contrib/profile-season.svg" width="100%" alt="3D contribution graph"/>
+</picture>
 
 <img src="assets/div-arcade.svg?v=4" width="100%" alt="Arcade"/>
 <picture>
