@@ -85,38 +85,6 @@ card('card-repodna','03','RepoDNA','Code Architecture & Quality Analyzer',
 const sweep=(x1,x2,y)=>{const len=Math.round(Math.abs(x2-x1));return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="ln" stroke-width="2" stroke-linecap="round"/><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="sc1" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="60 ${len}"><animate attributeName="stroke-dashoffset" from="60" to="${-len}" dur="3.4s" repeatCount="indefinite"/></line>`};
 const dia=(x,y)=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" transform="rotate(45 ${x} ${y})" class="c1"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></rect>`;
 
-/* ---------- HERO ---------- */
-{
-  const rg=(id,c)=>`<radialGradient id="${id}"><stop offset="0" style="stop-color:var(--${c});stop-opacity:.5"/><stop offset="1" style="stop-color:var(--${c});stop-opacity:0"/></radialGradient>`;
-  const defs=G+rg('r1','c1')+rg('r2','c2')+rg('r3','c3')
-   +`<pattern id="dt" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" class="mu"/></pattern>`
-   +`<radialGradient id="fd"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="dm"><rect width="1000" height="400" fill="url(#fd)"/></mask>`
-   +`<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`
-   +`<clipPath id="nmc"><text x="60" y="172" font-size="112" font-weight="900" letter-spacing="3" class="sans">ROHIT</text><text x="60" y="270" font-size="112" font-weight="900" letter-spacing="3" class="sans">KUMAR S</text></clipPath>`
-   +`<clipPath id="tw"><rect x="56" y="296" height="38" width="0"><animate attributeName="width" from="0" to="640" dur="2.4s" begin="1.2s" fill="freeze"/></rect></clipPath>`;
-  const drift=(dx,dy,d)=>`<animateTransform attributeName="transform" type="translate" values="0 0;${dx} ${dy};0 0" dur="${d}s" repeatCount="indefinite"/>`;
-  let b=`<rect width="1000" height="400" fill="url(#dt)" mask="url(#dm)" opacity=".55"/>`
-   +`<circle cx="250" cy="200" r="190" fill="url(#r1)">${drift(60,20,13)}</circle><circle cx="780" cy="200" r="200" fill="url(#r2)">${drift(-50,-20,16)}</circle><circle cx="560" cy="250" r="140" fill="url(#r3)">${drift(-40,-30,11)}</circle>`;
-  [['</>',130,60],['{ }',430,40],['01',600,70],['=>',250,372],['::',520,368],['&&',930,52],['[]',690,374],['#',60,366]].forEach(([t,x,y],i)=>{
-    b+=`<text x="${x}" y="${y}" font-size="20" font-weight="700" class="${i%2?'c1':'c2'}" opacity=".1"><animate attributeName="opacity" values=".08;.45;.08" dur="${5+i%4*1.5}s" begin="${i*.6}s" repeatCount="indefinite"/><animate attributeName="y" values="${y};${y-14};${y}" dur="${6+i%3*2}s" repeatCount="indefinite"/>${esc(t)}</text>`;});
-  const ring=(r,dur,rev,dots,dash)=>`<g><animateTransform attributeName="transform" type="rotate" from="${rev?360:0}" to="${rev?0:360}" dur="${dur}s" repeatCount="indefinite"/><circle r="${r}" class="ln" stroke-width="1.5"${dash?` stroke-dasharray="${dash}"`:''}/>${dots}</g>`;
-  b+=`<g transform="translate(790 200)">`
-   +ring(80,14,false,`<circle cx="80" r="5" class="c1"/>`,'3 7')
-   +ring(125,22,true,`<circle cx="125" r="6" class="c2"/><circle cx="-125" r="3.5" class="c3"/>`,'')
-   +ring(170,34,false,`<circle cx="170" r="4.5" class="c3"/><circle cx="-170" r="3" class="c1"/>`,'2 9')
-   +`<circle r="44" class="sc1" stroke-width="2"><animate attributeName="r" values="44;78" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="3s" repeatCount="indefinite"/></circle>`
-   +`<polygon points="44,0 22,38.1 -22,38.1 -44,0 -22,-38.1 22,-38.1" class="cd" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/>`
-   +`<text y="11" text-anchor="middle" font-size="30" font-weight="900" class="sans tx">RK</text><text y="11" text-anchor="middle" font-size="30" font-weight="900" class="sans" fill="url(#g)">RK</text></g>`;
-  b+=`<g><animateTransform attributeName="transform" type="translate" from="-40 0" to="0 0" dur="1s" fill="freeze"/><animate attributeName="opacity" from="0" to="1" dur="1s" fill="freeze"/>`
-   +`<text x="60" y="172" font-size="112" font-weight="900" letter-spacing="3" class="sans tx">ROHIT</text><text x="60" y="270" font-size="112" font-weight="900" letter-spacing="3" class="sans tx">KUMAR S</text>`
-   +`<text x="60" y="172" font-size="112" font-weight="900" letter-spacing="3" class="sans" fill="url(#g)">ROHIT</text><text x="60" y="270" font-size="112" font-weight="900" letter-spacing="3" class="sans" fill="url(#g)">KUMAR S</text>`
-   +`<g clip-path="url(#nmc)"><rect x="-200" y="60" width="140" height="240" fill="url(#sh)" transform="skewX(-20)"><animate attributeName="x" values="-200;800;800" keyTimes="0;.5;1" dur="6s" begin="1.2s" repeatCount="indefinite"/></rect></g></g>`
-   +`<rect x="60" y="288" width="0" height="4" rx="2" fill="url(#g)"><animate attributeName="width" from="0" to="220" dur=".9s" begin=".8s" fill="freeze"/></rect>`
-   +`<text x="60" y="324" font-size="22" letter-spacing="1" class="mu" clip-path="url(#tw)">Java Developer &#183; Full-Stack Builder &#183; DSA</text>`
-   +`<rect x="58" y="300" width="3" height="28" class="c1 bk"><animate attributeName="x" from="58" to="650" dur="2.4s" begin="1.2s" fill="freeze"/></rect>`;
-  save('hero',wrap(1000,400,defs,b));
-}
-
 /* ---------- SECTION BANNERS ---------- */
 [['experience','EXPERIENCE'],['projects','PROJECTS'],['arena','COMPETITIVE PROGRAMMING'],['skyline','CONTRIBUTION SKYLINE'],['wins','WINS'],['skills','SKILLS'],['arcade','ARCADE']].forEach(([k,l])=>{
   const hw=l.length*23/2+28,L=500-hw,R=500+hw;
