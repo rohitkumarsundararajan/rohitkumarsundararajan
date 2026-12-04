@@ -33,39 +33,6 @@ const pacStrip=(y,dur=9)=>{
   return s;
 };
 
-/* ---------- HERO ---------- */
-{
-  const defs=G+`<clipPath id="cp"><rect width="1000" height="380" rx="22"/></clipPath><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter><pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" class="ln" stroke-width="1"/></pattern><clipPath id="tw"><rect x="190" y="218" height="40" width="0"><animate attributeName="width" from="0" to="620" dur="2.6s" begin="2.4s" fill="freeze"/></rect></clipPath>`;
-  let b=`<g clip-path="url(#cp)"><rect width="1000" height="380" class="cd"/><rect width="1000" height="380" fill="url(#gr)" opacity=".35"/>
-<g filter="url(#bl)" opacity=".55">
-<circle r="140" cx="200" cy="120" class="c1"><animateTransform attributeName="transform" type="translate" values="0 0;120 60;0 0" dur="14s" repeatCount="indefinite"/></circle>
-<circle r="170" cx="800" cy="260" class="c2"><animateTransform attributeName="transform" type="translate" values="0 0;-140 -60;0 0" dur="17s" repeatCount="indefinite"/></circle>
-<circle r="110" cx="520" cy="60" class="c3" opacity=".6"><animateTransform attributeName="transform" type="translate" values="0 0;-80 90;0 0" dur="11s" repeatCount="indefinite"/></circle>
-</g>`;
-  for(let i=0;i<34;i++){const x=(rnd()*960+20).toFixed(0),y=(rnd()*250+30).toFixed(0),r=(rnd()*1.8+.8).toFixed(1),d=(4+rnd()*6).toFixed(1);
-    b+=`<circle cx="${x}" cy="${y}" r="${r}" class="${i%2?'c1':'c2'}"><animate attributeName="cy" values="${y};${y-28};${y}" dur="${d}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".15;.9;.15" dur="${d}s" repeatCount="indefinite"/></circle>`;}
-  b+=`</g><rect x="1" y="1" width="998" height="378" rx="22" class="ln" stroke-width="1.5"/>
-<circle cx="40" cy="38" r="5" class="c3"/><circle cx="58" cy="38" r="5" class="yl"/><circle cx="76" cy="38" r="5" class="c1"/>
-<text x="96" y="43" font-size="13" class="mu">~/rohitkumarsundararajan</text><rect x="284" y="31" width="8" height="15" class="c1 bk"/>
-<text x="500" y="178" text-anchor="middle" font-size="78" font-weight="800" letter-spacing="7" class="sans nm">ROHIT KUMAR S</text>
-<rect x="500" y="196" height="3" rx="1.5" width="0" fill="url(#g)"><animate attributeName="width" from="0" to="240" dur=".9s" begin="2.2s" fill="freeze"/><animate attributeName="x" from="500" to="380" dur=".9s" begin="2.2s" fill="freeze"/></rect>
-<text x="500" y="244" text-anchor="middle" font-size="22" letter-spacing="1" class="mu" clip-path="url(#tw)">Java Developer &#183; Full-Stack Builder &#183; DSA</text>
-<rect x="205" y="222" width="3" height="26" class="c1 bk"><animate attributeName="x" from="205" to="795" dur="2.6s" begin="2.4s" fill="freeze"/></rect>`;
-  b+=pacStrip(322);
-  save('hero',wrap(1000,380,defs,b));
-}
-
-/* ---------- SECTION BANNERS ---------- */
-[['experience','EXPERIENCE'],['projects','PROJECTS'],['arena','COMPETITIVE PROGRAMMING'],['skyline','CONTRIBUTION SKYLINE'],['wins','WINS'],['skills','SKILLS'],['arcade','ARCADE']].forEach(([k,l],i)=>{
-  const hw=l.length*23/2+28,L=500-hw,R=500+hw,len=Math.round(L-40);
-  const ln=(x1,x2)=>`<line x1="${x1}" y1="42" x2="${x2}" y2="42" class="ln" stroke-width="2" stroke-linecap="round"/><line x1="${x1}" y1="42" x2="${x2}" y2="42" class="sc1" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="60 ${len}"><animate attributeName="stroke-dashoffset" from="60" to="${-len}" dur="3.4s" repeatCount="indefinite"/></line>`;
-  const dia=x=>`<rect x="${x-4}" y="38" width="8" height="8" transform="rotate(45 ${x} 42)" class="c1"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></rect>`;
-  const b=ln(40,L)+ln(960,R)+dia(40)+dia(960)
-   +`<text x="500" y="14" text-anchor="middle" font-size="11" letter-spacing="5" class="mu">// 0${i+1}</text>`
-   +`<text x="500" y="51" text-anchor="middle" font-size="26" font-weight="800" letter-spacing="5" class="sans" fill="url(#g)">${l}</text>`;
-  save('div-'+k,wrap(1000,80,G,b));
-});
-
 /* ---------- CARDS ---------- */
 const card=(name,idx,title,sub,bullets,tags)=>{
   const n=bullets.length,ty=124+(n-1)*30+24,H=ty+28+24;
@@ -113,56 +80,128 @@ card('card-repodna','03','RepoDNA','Code Architecture & Quality Analyzer',
   save('ratings',wrap(1000,232,'',b));
 }
 
-/* ---------- WINS ---------- */
+
+/* ---------- shared ---------- */
+const sweep=(x1,x2,y)=>{const len=Math.round(Math.abs(x2-x1));return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="ln" stroke-width="2" stroke-linecap="round"/><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" class="sc1" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="60 ${len}"><animate attributeName="stroke-dashoffset" from="60" to="${-len}" dur="3.4s" repeatCount="indefinite"/></line>`};
+const dia=(x,y)=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" transform="rotate(45 ${x} ${y})" class="c1"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></rect>`;
+
+/* ---------- HERO ---------- */
 {
-  const W=[['1ST','1ST PLACE','g1','sg1','RRR Coding Contest',['INTELLINA 2K26','Coimbatore Institute of Technology']],
-           ['1ST','1ST PLACE','g1','sg1','STRUCTX HACK',['Dept. of AI & DS, KIT']],
-           ['2ND','RUNNER-UP','g2','sg2','CodeVerse',['Karpagam College of Engineering']],
-           ['3RD','3RD PLACE','g3','sg3','CodeXtreme',['24-hour hackathon, KIT','400+ participants']]];
-  let b='';
-  W.forEach(([m,lab,f,s,ev,sub],i)=>{const x=i*256,cx=x+116;
-    b+=`<rect x="${x+1}" y="1" width="230" height="198" rx="18" class="cd ln" stroke-width="1.5"/>`
-     +`<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3s" begin="${(i*.4).toFixed(1)}s" repeatCount="indefinite"/>`
-     +`<circle cx="${cx}" cy="62" r="34" class="${s}" stroke-width="3"/><circle cx="${cx}" cy="62" r="26" class="${f}" opacity=".14"/>`
-     +`<text x="${cx}" y="69" text-anchor="middle" font-size="19" font-weight="800" class="sans ${f}">${m}</text></g>`
-     +`<circle cx="${cx+44}" cy="30" r="2.5" class="${f}"><animate attributeName="opacity" values="0;1;0" dur="2.2s" begin="${i*.5}s" repeatCount="indefinite"/></circle>`
-     +`<circle cx="${cx-46}" cy="88" r="2" class="${f}"><animate attributeName="opacity" values="0;1;0" dur="2.6s" begin="${i*.3+.8}s" repeatCount="indefinite"/></circle>`
-     +`<text x="${cx}" y="118" text-anchor="middle" font-size="11" letter-spacing="3" class="mu">${lab}</text>`
-     +`<text x="${cx}" y="146" text-anchor="middle" font-size="17" font-weight="800" class="sans tx">${esc(ev)}</text>`;
-    sub.forEach((t,j)=>{b+=`<text x="${cx}" y="${168+j*17}" text-anchor="middle" font-size="12" class="sans mu">${esc(t)}</text>`;});});
-  b+=`<rect x="1" y="224" width="998" height="62" rx="16" class="cd ln" stroke-width="1.5"/><text x="30" y="261" font-size="14" font-weight="800" letter-spacing="3" class="c1">NPTEL</text>`
-   +`<line x1="112" y1="240" x2="112" y2="270" class="ln" stroke-width="1.5"/><line x1="335" y1="240" x2="335" y2="270" class="ln" stroke-width="1.5"/><line x1="640" y1="240" x2="640" y2="270" class="ln" stroke-width="1.5"/>`
-   +`<text x="132" y="260" font-size="14" class="sans tx">Java <tspan class="c2" font-weight="700">98%</tspan> &#183; Top 1%</text>`
-   +`<text x="355" y="260" font-size="14" class="sans tx">Cloud Computing <tspan class="c2" font-weight="700">90%</tspan> &#183; Top 5%</text>`
-   +`<text x="660" y="260" font-size="14" class="sans tx">Algorithmic Graph Theory <tspan class="c2" font-weight="700">67%</tspan> &#183; Elite</text>`;
-  save('wins',wrap(1000,288,'',b));
+  const rg=(id,c)=>`<radialGradient id="${id}"><stop offset="0" style="stop-color:var(--${c});stop-opacity:.5"/><stop offset="1" style="stop-color:var(--${c});stop-opacity:0"/></radialGradient>`;
+  const defs=G+rg('r1','c1')+rg('r2','c2')+rg('r3','c3')
+   +`<pattern id="dt" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" class="mu"/></pattern>`
+   +`<radialGradient id="fd"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="dm"><rect width="1000" height="400" fill="url(#fd)"/></mask>`
+   +`<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`
+   +`<clipPath id="nmc"><text x="60" y="172" font-size="112" font-weight="900" letter-spacing="3" class="sans">ROHIT</text><text x="60" y="270" font-size="112" font-weight="900" letter-spacing="3" class="sans">KUMAR S</text></clipPath>`
+   +`<clipPath id="tw"><rect x="56" y="296" height="38" width="0"><animate attributeName="width" from="0" to="640" dur="2.4s" begin="1.2s" fill="freeze"/></rect></clipPath>`;
+  const drift=(dx,dy,d)=>`<animateTransform attributeName="transform" type="translate" values="0 0;${dx} ${dy};0 0" dur="${d}s" repeatCount="indefinite"/>`;
+  let b=`<rect width="1000" height="400" fill="url(#dt)" mask="url(#dm)" opacity=".55"/>`
+   +`<circle cx="250" cy="200" r="190" fill="url(#r1)">${drift(60,20,13)}</circle><circle cx="780" cy="200" r="200" fill="url(#r2)">${drift(-50,-20,16)}</circle><circle cx="560" cy="250" r="140" fill="url(#r3)">${drift(-40,-30,11)}</circle>`;
+  [['</>',130,60],['{ }',430,40],['01',600,70],['=>',250,372],['::',520,368],['&&',930,52],['[]',690,374],['#',60,366]].forEach(([t,x,y],i)=>{
+    b+=`<text x="${x}" y="${y}" font-size="20" font-weight="700" class="${i%2?'c1':'c2'}" opacity=".1"><animate attributeName="opacity" values=".08;.45;.08" dur="${5+i%4*1.5}s" begin="${i*.6}s" repeatCount="indefinite"/><animate attributeName="y" values="${y};${y-14};${y}" dur="${6+i%3*2}s" repeatCount="indefinite"/>${esc(t)}</text>`;});
+  const ring=(r,dur,rev,dots,dash)=>`<g><animateTransform attributeName="transform" type="rotate" from="${rev?360:0}" to="${rev?0:360}" dur="${dur}s" repeatCount="indefinite"/><circle r="${r}" class="ln" stroke-width="1.5"${dash?` stroke-dasharray="${dash}"`:''}/>${dots}</g>`;
+  b+=`<g transform="translate(790 200)">`
+   +ring(80,14,false,`<circle cx="80" r="5" class="c1"/>`,'3 7')
+   +ring(125,22,true,`<circle cx="125" r="6" class="c2"/><circle cx="-125" r="3.5" class="c3"/>`,'')
+   +ring(170,34,false,`<circle cx="170" r="4.5" class="c3"/><circle cx="-170" r="3" class="c1"/>`,'2 9')
+   +`<circle r="44" class="sc1" stroke-width="2"><animate attributeName="r" values="44;78" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="3s" repeatCount="indefinite"/></circle>`
+   +`<polygon points="44,0 22,38.1 -22,38.1 -44,0 -22,-38.1 22,-38.1" class="cd" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/>`
+   +`<text y="11" text-anchor="middle" font-size="30" font-weight="900" class="sans tx">RK</text><text y="11" text-anchor="middle" font-size="30" font-weight="900" class="sans" fill="url(#g)">RK</text></g>`;
+  b+=`<g><animateTransform attributeName="transform" type="translate" from="-40 0" to="0 0" dur="1s" fill="freeze"/><animate attributeName="opacity" from="0" to="1" dur="1s" fill="freeze"/>`
+   +`<text x="60" y="172" font-size="112" font-weight="900" letter-spacing="3" class="sans tx">ROHIT</text><text x="60" y="270" font-size="112" font-weight="900" letter-spacing="3" class="sans tx">KUMAR S</text>`
+   +`<text x="60" y="172" font-size="112" font-weight="900" letter-spacing="3" class="sans" fill="url(#g)">ROHIT</text><text x="60" y="270" font-size="112" font-weight="900" letter-spacing="3" class="sans" fill="url(#g)">KUMAR S</text>`
+   +`<g clip-path="url(#nmc)"><rect x="-200" y="60" width="140" height="240" fill="url(#sh)" transform="skewX(-20)"><animate attributeName="x" values="-200;800;800" keyTimes="0;.5;1" dur="6s" begin="1.2s" repeatCount="indefinite"/></rect></g></g>`
+   +`<rect x="60" y="288" width="0" height="4" rx="2" fill="url(#g)"><animate attributeName="width" from="0" to="220" dur=".9s" begin=".8s" fill="freeze"/></rect>`
+   +`<text x="60" y="324" font-size="22" letter-spacing="1" class="mu" clip-path="url(#tw)">Java Developer &#183; Full-Stack Builder &#183; DSA</text>`
+   +`<rect x="58" y="300" width="3" height="28" class="c1 bk"><animate attributeName="x" from="58" to="650" dur="2.4s" begin="1.2s" fill="freeze"/></rect>`;
+  save('hero',wrap(1000,400,defs,b));
 }
 
-/* ---------- SKILLS (marquee rows) ---------- */
+/* ---------- SECTION BANNERS ---------- */
+[['experience','EXPERIENCE'],['projects','PROJECTS'],['arena','COMPETITIVE PROGRAMMING'],['skyline','CONTRIBUTION SKYLINE'],['wins','WINS'],['skills','SKILLS'],['arcade','ARCADE']].forEach(([k,l])=>{
+  const hw=l.length*23/2+28,L=500-hw,R=500+hw;
+  const b=sweep(40,L,40)+sweep(960,R,40)+dia(40,40)+dia(960,40)
+   +`<text x="500" y="49" text-anchor="middle" font-size="26" font-weight="800" letter-spacing="5" class="sans" fill="url(#g)">${l}</text>`;
+  save('div-'+k,wrap(1000,80,G,b));
+});
+
+/* ---------- WINS (cups + medals) ---------- */
 {
-  const rows=[['LANGUAGES',['C','C++','Java','Python','SQL','HTML5','CSS3','JavaScript','TypeScript']],
-              ['FRAMEWORKS & LIBRARIES',['Spring Boot','Spring Security','React','Maven','Flyway','Testcontainers']],
-              ['DATABASES & TOOLS',['MySQL','PostgreSQL','Redis','Docker','GitHub Actions','JWT','REST APIs','Git','GitHub','VS Code','WordPress']],
-              ['CORE COMPETENCIES',['DSA','Data Analysis','Data Modeling','Data Visualization','OOP','Software Design','Design Patterns']]];
-  const pitch=92,H=rows.length*pitch+12;
-  const defs=G+`<linearGradient id="fg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="fm"><rect width="1000" height="${H}" fill="url(#fg)"/></mask>`;
-  let labels='',tracks='';
-  rows.forEach(([lab,items],r)=>{const y0=r*pitch+6; let x=0,chips='';
-    items.forEach((t,i)=>{const w=Math.round(t.length*8+36),a=i%2?'2':'1';
-      chips+=`<g transform="translate(${x},0)"><rect width="${w}" height="32" rx="16" class="cd sc${a}" stroke-width="1.3"/><circle cx="17" cy="16" r="3.5" class="c${a}"/><text x="29" y="21" font-size="13" class="tx">${esc(t)}</text></g>`;x+=w+14;});
-    const T=x,ty=y0+30,from=r%2?`${-T} ${ty}`:`0 ${ty}`,to=r%2?`0 ${ty}`:`${-T} ${ty}`;
-    labels+=`<text x="40" y="${y0+16}" font-size="11" letter-spacing="4" class="mu">${esc(lab)}</text><rect x="${40+lab.length*11+8}" y="${y0+11}" width="30" height="2" rx="1" fill="url(#g)"/>`;
-    tracks+=`<g><animateTransform attributeName="transform" type="translate" from="${from}" to="${to}" dur="${(T/36).toFixed(1)}s" repeatCount="indefinite"/>${[0,1,2].map(k=>`<g transform="translate(${k*T},0)">${chips}</g>`).join('')}</g>`;});
-  save('skills',wrap(1000,H,defs,labels+`<g mask="url(#fm)">${tracks}</g>`));
+  const star='0,-17 2.6,-10.6 9.4,-10.2 4.1,-5.8 5.8,0.8 0,-3 -5.8,0.8 -4.1,-5.8 -9.4,-10.2 -2.6,-10.6';
+  const cup=(f,s)=>`<path d="M-26,-34 H26 V-8 C26,14 14,26 0,26 C-14,26 -26,14 -26,-8 Z" class="${f} ${s}" fill-opacity=".2" stroke-width="3" stroke-linejoin="round"/>`
+   +`<path d="M-26,-26 H-38 C-38,-6 -30,2 -21,5" class="${s}" stroke-width="3" stroke-linecap="round"/><path d="M26,-26 H38 C38,-6 30,2 21,5" class="${s}" stroke-width="3" stroke-linecap="round"/>`
+   +`<rect x="-5" y="26" width="10" height="12" class="${f}"/><rect x="-20" y="38" width="40" height="9" rx="3" class="${f}"/><polygon points="${star}" class="${f}" transform="translate(0 -9)"/>`
+   +`<path d="M-17,-27 V-12" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>`;
+  const medal=(f,s,n)=>`<path d="M-20,-48 H-6 L10,-10 H-4 Z" class="${f}" fill-opacity=".55"/><path d="M20,-48 H6 L-10,-10 H4 Z" class="${f}" fill-opacity=".9"/>`
+   +`<circle cy="10" r="27" class="${s}" stroke-width="3.5"/><circle cy="10" r="20" class="${f}" fill-opacity=".2"/><text y="19" text-anchor="middle" font-size="24" font-weight="900" class="sans ${f}">${n}</text>`
+   +`<path d="M-16,-2 A22,22 0 0 1 -4,-10" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>`;
+  const spark=(x,y,f,d,beg)=>`<path d="M0,-6 L1.6,-1.6 L6,0 L1.6,1.6 L0,6 L-1.6,1.6 L-6,0 L-1.6,-1.6 Z" class="${f}" transform="translate(${x} ${y})" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="${d}s" begin="${beg}s" repeatCount="indefinite"/></path>`;
+  const W=[['cup','1','1ST PLACE','g1','sg1','g1','RRR Coding Contest',['INTELLINA 2K26','Coimbatore Institute of Technology']],
+           ['cup','1','1ST PLACE','g1','sg1','g1','STRUCTX HACK',['Dept. of AI & DS, KIT']],
+           ['medal','2','RUNNER-UP','g2','sg2','g2','CodeVerse',['Karpagam College of Engineering']],
+           ['medal','3','3RD PLACE','g3','sg3','g3','CodeXtreme',['24-hour hackathon, KIT','400+ participants']]];
+  let defs='',b='';
+  W.forEach(([kind,n,lab,f,s,gv,ev,sub],i)=>{const x=i*256,cx=x+116;
+    defs+=`<radialGradient id="w${i}"><stop offset="0" style="stop-color:var(--${gv});stop-opacity:.4"/><stop offset="1" style="stop-color:var(--${gv});stop-opacity:0"/></radialGradient>`;
+    b+=`<rect x="${x+1}" y="1" width="230" height="228" rx="18" class="cd ln" stroke-width="1.5"/>`
+     +`<circle cx="${cx}" cy="84" r="76" fill="url(#w${i})"><animate attributeName="r" values="66;82;66" dur="3.6s" repeatCount="indefinite"/></circle>`
+     +`<g><animateTransform attributeName="transform" type="translate" values="${cx} 82;${cx} 74;${cx} 82" dur="3s" begin="${(i*.4).toFixed(1)}s" repeatCount="indefinite"/><g transform="scale(1.2)">${kind==='cup'?cup(f,s):medal(f,s,n)}</g></g>`
+     +spark(cx+52,38,f,2.2,i*.5)+spark(cx-56,100,f,2.6,i*.3+.8)+spark(cx+40,118,f,3,i*.2+1.4)
+     +`<text x="${cx}" y="158" text-anchor="middle" font-size="11" letter-spacing="3" class="mu">${lab}</text>`
+     +`<text x="${cx}" y="182" text-anchor="middle" font-size="17" font-weight="800" class="sans tx">${esc(ev)}</text>`;
+    sub.forEach((t,j)=>{b+=`<text x="${cx}" y="${202+j*16}" text-anchor="middle" font-size="12" class="sans mu">${esc(t)}</text>`;});});
+  b+=`<rect x="1" y="248" width="998" height="62" rx="16" class="cd ln" stroke-width="1.5"/><text x="30" y="285" font-size="14" font-weight="800" letter-spacing="3" class="c1">NPTEL</text>`
+   +[112,335,640].map(x=>`<line x1="${x}" y1="264" x2="${x}" y2="294" class="ln" stroke-width="1.5"/>`).join('')
+   +`<text x="132" y="284" font-size="14" class="sans tx">Java <tspan class="c2" font-weight="700">98%</tspan> &#183; Top 1%</text>`
+   +`<text x="355" y="284" font-size="14" class="sans tx">Cloud Computing <tspan class="c2" font-weight="700">90%</tspan> &#183; Top 5%</text>`
+   +`<text x="660" y="284" font-size="14" class="sans tx">Algorithmic Graph Theory <tspan class="c2" font-weight="700">67%</tspan> &#183; Elite</text>`;
+  save('wins',wrap(1000,312,defs,b));
+}
+
+/* ---------- SKILLS (logo tiles) ---------- */
+const GL={
+ sql:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ rest:'<path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/>',
+ dsa:'<circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M11 7.3 7 15.7M13 7.3l4 8.4M8.5 18h7"/>',
+ analysis:'<path d="M5 20V11m7 9V4m7 16v-6M3 20h18"/>',
+ model:'<rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/><path d="M10 7h4v7"/>',
+ viz:'<path d="M3 17l5-6 4 3 8-9M16 5h4v4"/><path d="M3 21h18"/>',
+ oop:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+ layers:'<path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5M3 17.5 12 22l9-4.5"/>',
+ grid:'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 13v8m-4-4h8"/>',
+ code:'<path d="M8 7 3 12l5 5m8-10 5 5-5 5M14 4l-4 16"/>'};
+const PAN=[
+ ['LANGUAGES',[['C','c'],['C++','cplusplus'],['Java','openjdk'],['Python','python'],['SQL',null,'sql'],['HTML5','html5'],['CSS3','css3'],['JavaScript','javascript'],['TypeScript','typescript']]],
+ ['FRAMEWORKS & LIBRARIES',[['Spring Boot','springboot'],['Spring Security','springsecurity'],['React','react'],['Maven','apachemaven'],['Flyway','flyway'],['Testcontainers','testcontainers']]],
+ ['DATABASES & TOOLS',[['MySQL','mysql'],['PostgreSQL','postgresql'],['Redis','redis'],['Docker','docker'],['GitHub Actions','githubactions'],['JWT','jsonwebtokens'],['REST APIs',null,'rest'],['Git','git'],['GitHub','github'],['VS Code','visualstudiocode','code'],['WordPress','wordpress']]],
+ ['CORE COMPETENCIES',[['DSA',null,'dsa'],['Data Analysis',null,'analysis'],['Data Modeling',null,'model'],['Data Visualization',null,'viz'],['OOP',null,'oop'],['Software Design',null,'layers'],['Design Patterns',null,'grid']]]];
+const IC={};
+await Promise.all([...new Set(PAN.flatMap(p=>p[1].map(i=>i[1]).filter(Boolean)))].map(async s=>{
+  try{const r=await fetch(`https://cdn.jsdelivr.net/npm/simple-icons@13/icons/${s}.svg`);if(!r.ok)throw new Error(r.status);IC[s]=(await r.text()).match(/ d="([^"]+)"/)[1];}
+  catch(e){console.log('icon missing, using glyph:',s)}}));
+{
+  let y=0,b='';
+  PAN.forEach(([title,items],pi)=>{
+    const n=items.length,step=Math.min(98,(960-80)/(n-1)),x0=(1000-((n-1)*step+80))/2;
+    b+=`<rect x="1" y="${y+1}" width="998" height="158" rx="18" class="cd ln" stroke-width="1.5"/>`
+     +`<rect x="1" y="${y+1}" width="998" height="158" rx="18" stroke="url(#g)" stroke-width="2" stroke-linecap="round" pathLength="1000" stroke-dasharray="90 910"><animate attributeName="stroke-dashoffset" from="0" to="-1000" dur="${8+pi*2}s" repeatCount="indefinite"/></rect>`
+     +`<rect x="28" y="${y+23}" width="4" height="16" rx="2" fill="url(#g)"/><text x="42" y="${y+36}" font-size="13" font-weight="800" letter-spacing="4" class="sans tx">${esc(title)}</text>`;
+    items.forEach(([lab,slug,gl],i)=>{
+      const x=x0+i*step,ty=y+54,k=['c1','c2','c3'][(i+pi)%3],ix=(x+24.4).toFixed(1),iy=ty+12;
+      const ic=slug&&IC[slug]?`<g transform="scale(1.3)"><path d="${IC[slug]}" class="${k}"/></g>`:`<g transform="scale(1.3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--${k})">${GL[gl||'code']}</g>`;
+      const lines=lab.length>9&&lab.includes(' ')?lab.split(' '):[lab],fs=Math.max(...lines.map(l=>l.length))>11?9.8:11;
+      b+=`<g style="animation:up .6s ${(.1+pi*.12+i*.06).toFixed(2)}s both"><rect x="${x.toFixed(1)}" y="${ty}" width="80" height="86" rx="14" class="cd ln" stroke-width="1.2"/>`
+       +`<g transform="translate(${ix} ${iy})"><animateTransform attributeName="transform" type="translate" values="${ix} ${iy};${ix} ${iy-4};${ix} ${iy}" dur="${3+(i%4)*.5}s" begin="${(i*.3).toFixed(1)}s" repeatCount="indefinite"/>${ic}</g>`
+       +lines.map((l,j)=>`<text x="${(x+40).toFixed(1)}" y="${ty+(lines.length>1?62:68)+j*13}" text-anchor="middle" font-size="${fs}" class="sans tx">${esc(l)}</text>`).join('')+`</g>`;});
+    y+=176;});
+  save('skills',wrap(1000,y-16,G,b));
 }
 
 /* ---------- FOOTER ---------- */
 {
-  const H=230;
-  const wave=(y,amp,seg,dur,cls,op,rev)=>{const n=Math.ceil((1000+2*seg)/seg)+1;
-    return `<path d="M0,${y} q${seg/2},${-amp} ${seg},0${(' t'+seg+',0').repeat(n-1)} L${n*seg},${H} L0,${H} Z" class="${cls}" opacity="${op}"><animateTransform attributeName="transform" type="translate" from="${rev?-2*seg:0} 0" to="${rev?0:-2*seg} 0" dur="${dur}s" repeatCount="indefinite"/></path>`;};
-  const b=wave(120,18,150,7,'c1',.18,false)+wave(138,22,200,10,'c2',.16,true)+wave(156,14,120,5,'c3',.12,false)
-   +`<text x="500" y="84" text-anchor="middle" font-size="24" font-style="italic" class="sans" fill="url(#g)">Building today what my future self will thank me for.</text>`
-   +`<text x="500" y="206" text-anchor="middle" font-size="12" letter-spacing="6" class="mu bk">INSERT COIN TO CONTINUE</text>`;
-  save('footer',wrap(1000,H,G,b));
+  const q='Building today what my future self will thank me for.';
+  const b=sweep(40,190,50)+sweep(960,810,50)+dia(40,50)+dia(960,50)
+   +`<text x="500" y="58" text-anchor="middle" font-size="22" font-style="italic" class="sans tx">${q}</text><text x="500" y="58" text-anchor="middle" font-size="22" font-style="italic" class="sans" fill="url(#g)">${q}</text>`
+   +[['c1',488],['c2',500],['c3',512]].map(([c,x],i)=>`<circle cx="${x}" cy="92" r="3" class="${c}"><animate attributeName="r" values="3;5;3" dur="1.6s" begin="${i*.25}s" repeatCount="indefinite"/></circle>`).join('');
+  save('footer',wrap(1000,110,G,b));
 }
