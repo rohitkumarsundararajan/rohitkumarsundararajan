@@ -23,6 +23,9 @@ jobs:
       - name: Minify SVGs
         run: |
           node -e "const fs=require('fs');for(const f of fs.readdirSync('dist').filter(x=>x.endsWith('.svg'))){const p='dist/'+f;fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/>\s+</g,'><').replace(/\s{2,}/g,' '))}"
+      - name: Minify SVGs
+        run: |
+          node -e "const fs=require('fs');for(const f of fs.readdirSync('dist').filter(x=>x.endsWith('.svg'))){const p='dist/'+f;fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/>\s+</g,'><').replace(/\s{2,}/g,' '))}"
       - name: Publish to output branch
         run: |
           ls -la dist
